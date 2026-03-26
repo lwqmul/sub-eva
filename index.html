@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Single-DNN</title>
+    <script type="text/javascript" src="single-dnn_files/static/bootstrap.js"></script>
+    <link rel="stylesheet" type="text/css" href="single-dnn_files/static/bootstrap.css">
+    <style type="text/css">
+      body {
+      padding-top: 50px;
+      }
+      h2 {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      }
+      h3 {
+      margin-top: 15px;
+      margin-bottom: 15px;
+      }
+      center.csrs-btns span {
+      margin: 15px 6px 20px 6px;
+      width: 200px;
+      }
+      audio {
+      width: 100px;
+      }
+      td{
+      height: 40px;
+      }
+	  .pesq{
+      color: red;
+      }
+	  .estoi{
+	  color: black;
+	  }
+	  .sisdr{
+	  color: blue;
+	  }
+	  
+	  .center-justified{
+		text-align: center;
+		margin: 0 auto;
+		width: 1000px;
+		}
+	  
+    </style>
+    <style>
+      table { table-layout: fixed; }
+      table th, table td { overflow: hidden; }
+    </style>
+
+    <script type="text/javascript" src="single-dnn_files/jquery-1.html"></script>
+    <script type="text/javascript">
+      $(document).ready(function() {
+        $("audio").each(function() {
+          $(this).hide();
+          var elem;
+          if ($(this).data("type") == "clean") {
+            elem = $(this).parent().append('<span class="btn btn-success"><i class="icon-play icon-white"></i> Clean signal</span>');
+          } else if ($(this).data("type") == "reverb") {
+            elem = $(this).parent().append('<span class="btn btn-danger"><i class="icon-play icon-white"></i> Clean microphone signal</span>');
+          } else {
+            elem = $(this).parent().append('<span class="btn"><i class="icon-play"></i></span>');
+          }
+          elem.click(function() {
+            $(this).children("audio")[0].play();
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+
+   <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container">
+          
+          <div class="nav-collapse">
+            <ul class="nav">
+
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+	<div class="center-justified">
+	<h2>Subjective and objective evaluation of speech enhancement of drone noise</h2>
+	<h3> </h3>
+	<h3> </h3>
+	</div>
+	<br>
+	<br>
+	
+	<!--
+	<div class="center-justified" style="text-align:left">
+
+		<h3> Abstract </h3>
+		<p> xxxxxx </p>
+	  
+	  <h3> Reference </h3>
+	
+	   <p> xxxxxx </p> 
+
+	</div>
+	<br>
+	<br>
+	-->
+	
+	<div class="center-justified" style="text-align:left">
+
+      <h2>A. Algorithms selected for speech enhancement</h2>
+      <div class="row">
+		<div class="span8">
+          <ul>   
+			<li>Complex time-frequency domain methods: <b>SMoLnet, DCUNet</b></li>
+			<li>Time-domain UNet methods: <b>WaveUNet</b></li>
+			<li>Time-domain TasNet methods: <b>DPTNet </b></li>
+<!--			
+			<li>Baseline</li>
+			<li>VAE</li>
+			<li>SMoLnet</li>
+			<li>DCUNet</li>
+			<li>DCCRN</li>
+			<li>PHASEN</li>
+			<li>WaveUNet</li>
+			<li>Demucs</li>
+			<li>SEGAN</li>	
+			<li>ConvTasNet</li>
+			<li>DPRNN</li>
+			<li>DPTNet</li>	
+-->			
+          </ul>
+        </div>
+      </div>
+	  
+
+      <h2>B. Example audio samples</h2>
+		<div class="row">
+			<div class="span6">
+			  <ul>           
+						
+						<li>Sampling rate: 8kHz</li>
+						<li>Input SNR [dB]: -25, -10</li>
+						<li>Measures: [<span class="pesq">NISQA</span>/<span class="estoi">ESTOI</span>/<span class="sisdr">SI-SDR [dB]</span>]</li>
+								
+			  </ul>
+			</div>
+		</div>
+	  
+	  </div>
+
+	  
+	
+	<br><br>
+
+
+    <div class="container" id="main">
+	<table>
+	<thead>
+        <tr>
+        <th>
+        <span>STFT spectrogram</span>
+		<figure>
+		<img src="sub-eva_files/stft.png" alt="stft" style="width:100%">
+		</figure> 
+		</th>
+		<td> &nbsp &nbsp &nbsp &nbsp &nbsp</td>
+		<th>
+        <span>Mel spectrogram</span>
+		<figure>
+		<img src="sub-eva_files/mel.png" alt="mel" style="width:100%">
+		</figure> 
+		</th>
+        </tr>
+    </thead>
+	
+	</table>
+	<br><br>
+
+
+<h2>Sound samples with a list of objective metrics</h2>
+<br>
+
+<table border="1" style="width:100%; text-align:center;">
+
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+
+<!-- ===================== Reference ===================== -->
+<tr>
+<th>Clean and Noisy</th>
+
+<td>
+<div style="font-weight:bold;">Clean</div>
+<audio controls src="sub-eva_files/public_samples/DR2-MGWT0-SI909.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.699<br>STOI: 0.755<br>ESTOI: 0.513<br>
+SI-SDR: 3.655<br>SCOREQ: 1.528<br>DNSMOS: 2.193<br>
+NISQA: 1.415<br>VISQOL: 2.904
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">-10 dB Noisy</div>
+<audio controls src="sub-eva_files/public_samples/-10_Noisy_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.211<br>
+STOI: 0.544<br>
+ESTOI: 0.236<br>
+SI-SDR: -10.303<br>
+SCOREQ: 1.103<br>
+DNSMOS: 1.084<br>
+NISQA: 0.22<br>
+VISQOL: 1.432
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">-25 dB Noisy</div>
+<audio controls src="sub-eva_files/public_samples/-25_Noisy_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.106<br>
+STOI: 0.362<br>
+ESTOI: 0.007<br>
+SI-SDR: -24.179<br>
+SCOREQ: 1.062<br>
+DNSMOS: 1.088<br>
+NISQA: 0.172<br>
+VISQOL: 1.043
+</div>
+</td>
+
+<td>
+
+</td>
+
+</tr>
+
+<!-- ===================== -10 dB ===================== -->
+<tr>
+<th>Enhancement at -10 dB</th>
+
+<td>
+<div style="font-weight:bold;">WaveUNet</div>
+<audio controls src="sub-eva_files/public_samples/-10_WaveUNet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.699<br>STOI: 0.755<br>ESTOI: 0.513<br>
+SI-SDR: 3.655<br>SCOREQ: 1.528<br>DNSMOS: 2.193<br>
+NISQA: 1.415<br>VISQOL: 2.904
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">DPTNet</div>
+<audio controls src="sub-eva_files/public_samples/-10_DPTNet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.969<br>STOI: 0.808<br>ESTOI: 0.605<br>
+SI-SDR: 7.725<br>SCOREQ: 1.871<br>DNSMOS: 2.472<br>
+NISQA: 2.281<br>VISQOL: 2.87
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">SMoLnet</div>
+<audio controls src="sub-eva_files/public_samples/-10_SMoLnet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.854<br>STOI: 0.666<br>ESTOI: 0.435<br>
+SI-SDR: 5.049<br>SCOREQ: 1.943<br>DNSMOS: 2.299<br>
+NISQA: 1.893<br>VISQOL: 2.244
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">DCUNet</div>
+<audio controls src="sub-eva_files/public_samples/-10_DCUNet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.922<br>STOI: 0.784<br>ESTOI: 0.562<br>
+SI-SDR: 7.021<br>SCOREQ: 1.979<br>DNSMOS: 2.493<br>
+NISQA: 2.432<br>VISQOL: 2.757
+</div>
+</td>
+
+</tr>
+
+<!-- ===================== -25 dB ===================== -->
+<tr>
+<th>Enhancement at -25 dB</th>
+
+<td>
+<div style="font-weight:bold;">WaveUNet</div>
+<audio controls src="sub-eva_files/public_samples/-25_WaveUNet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.273<br>STOI: 0.236<br>ESTOI: 0.057<br>
+SI-SDR: -16.428<br>SCOREQ: 1.034<br>DNSMOS: 1.361<br>
+NISQA: 0.687<br>VISQOL: 1.238
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">DPTNet</div>
+<audio controls src="sub-eva_files/public_samples/-25_DPTNet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.367<br>STOI: 0.246<br>ESTOI: 0.006<br>
+SI-SDR: -13.179<br>SCOREQ: 1.144<br>DNSMOS: 1.128<br>
+NISQA: 0.979<br>VISQOL: 1.406
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">SMoLnet</div>
+<audio controls src="sub-eva_files/public_samples/-25_SMoLnet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.438<br>STOI: 0.365<br>ESTOI: 0.092<br>
+SI-SDR: -5.19<br>SCOREQ: 1.069<br>DNSMOS: 1.22<br>
+NISQA: 1.014<br>VISQOL: 1.502
+</div>
+</td>
+
+<td>
+<div style="font-weight:bold;">DCUNet</div>
+<audio controls src="sub-eva_files/public_samples/-25_DCUNet_DR2-MGWT0-SI909.n121.wav" style="width:300px;"></audio>
+<div style="font-size:12px;">
+PESQ: 1.212<br>STOI: 0.408<br>ESTOI: 0.135<br>
+SI-SDR: -4.97<br>SCOREQ: 1.414<br>DNSMOS: 1.454<br>
+NISQA: 1.967<br>VISQOL: 1.428
+</div>
+</td>
+
+</tr>
+
+</tbody>
+</table>
+
+
+
+
+<br>
+<br>
+<br>
+
+
+
+
+
+
+<br><br>
+
+      <address>
+        This page is maintained by
+        <a href="mailto:lin.wang@qmul.ac.uk">Lin Wang</a><br>
+        Last modification:
+        <script language="JavaScript">
+         <!--
+                                      document.write(document.lastModified);
+         // -->
+        </script> 
+      </address>
+    </div>
+  </body>
+</html>
